@@ -18,9 +18,14 @@ if (filterGroup && cards.length) {
       for (const other of buttons) {
         other.setAttribute("aria-pressed", String(other === button));
       }
-      if (count) count.textContent = `${visible} ${visible === 1 ? "Ausgabe" : "Ausgaben"}`;
+      const english = document.documentElement.lang === "en";
+      if (count) count.textContent = `${visible} ${english ? (visible === 1 ? "edition" : "editions") : (visible === 1 ? "Ausgabe" : "Ausgaben")}`;
     });
   }
+}
+
+for (const link of document.querySelectorAll(".language-switch")) {
+  link.addEventListener("click", () => { link.hash = location.hash; });
 }
 
 if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
